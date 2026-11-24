@@ -1,0 +1,70 @@
+{%- comment -%}
+  Nordic House: Vorteile in drei Spalten.
+{%- endcomment -%}
+<div class="nh-usps section-{{ section.id }}">
+  <div class="nh-usps__inner nh-wrap">
+    {%- for block in section.blocks -%}
+      <div class="nh-usps__item" {{ block.shopify_attributes }}>
+        <h3 class="nh-usps__title">{{ block.settings.title }}</h3>
+        <p class="nh-usps__text">{{ block.settings.text }}</p>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .nh-wrap {
+    max-width: var(--normal-page-width, 1400px);
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+  @media (min-width: 750px) {
+    .nh-wrap {
+      padding-inline: 40px;
+    }
+  }
+  .nh-usps {
+    padding-block: 48px;
+    border-top: 1px solid rgb(var(--color-foreground-rgb, 31 29 26) / 0.12);
+    border-bottom: 1px solid rgb(var(--color-foreground-rgb, 31 29 26) / 0.12);
+  }
+  .nh-usps__inner {
+    display: grid;
+    gap: 32px;
+  }
+  @media (min-width: 750px) {
+    .nh-usps__inner {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+    }
+  }
+  .nh-usps__title {
+    margin: 0 0 8px;
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: 1.25rem;
+  }
+  .nh-usps__text {
+    margin: 0;
+    line-height: 1.6;
+    opacity: 0.8;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "NH Vorteile",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "usp",
+      "name": "Vorteil",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titel", "default": "Vorteil" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "NH Vorteile", "blocks": [{ "type": "usp" }, { "type": "usp" }, { "type": "usp" }] }]
+}
+{% endschema %}

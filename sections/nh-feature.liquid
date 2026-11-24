@@ -1,0 +1,131 @@
+{%- comment -%}
+  Nordic House: Bild mit Text (z.B. Polsterei, Showroom).
+{%- endcomment -%}
+<div class="nh-feature nh-feature--{{ section.settings.layout }} section-{{ section.id }}">
+  <div class="nh-feature__inner nh-wrap">
+    <div class="nh-feature__media">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 1600
+          | image_tag:
+            loading: 'lazy',
+            widths: '480, 800, 1200, 1600',
+            sizes: '(min-width: 750px) 50vw, 100vw',
+            class: 'nh-feature__img'
+        }}
+      {%- else -%}
+        {{ 'image' | placeholder_svg_tag: 'nh-feature__img nh-feature__img--placeholder' }}
+      {%- endif -%}
+    </div>
+    <div class="nh-feature__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="nh-feature__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="nh-feature__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="nh-feature__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+        <a class="nh-feature__button" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .nh-wrap {
+    max-width: var(--normal-page-width, 1400px);
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+  @media (min-width: 750px) {
+    .nh-wrap {
+      padding-inline: 40px;
+    }
+  }
+  .nh-feature {
+    padding-block: 64px;
+  }
+  .nh-feature__inner {
+    display: grid;
+    gap: 32px;
+    align-items: center;
+  }
+  @media (min-width: 750px) {
+    .nh-feature__inner {
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+    .nh-feature--image-right .nh-feature__media {
+      order: 2;
+    }
+  }
+  .nh-feature__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .nh-feature__eyebrow {
+    margin: 0 0 12px;
+    font-size: 0.8125rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .nh-feature__heading {
+    margin: 0 0 20px;
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.15;
+  }
+  .nh-feature__text {
+    line-height: 1.6;
+  }
+  .nh-feature__text p {
+    margin: 0 0 12px;
+  }
+  .nh-feature__button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    margin-top: 16px;
+    padding-inline: 24px;
+    border: 1px solid currentColor;
+    color: inherit;
+    text-decoration: none;
+  }
+  .nh-feature__button:hover {
+    background: rgb(var(--color-foreground-rgb, 31 29 26) / 0.05);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "NH Bild mit Text",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Bild" },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Bildposition",
+      "options": [
+        { "value": "image-left", "label": "Links" },
+        { "value": "image-right", "label": "Rechts" }
+      ],
+      "default": "image-left"
+    },
+    { "type": "text", "id": "eyebrow", "label": "Kleine Überschrift" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Überschrift" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button-Text" },
+    { "type": "url", "id": "button_link", "label": "Button-Link" }
+  ],
+  "presets": [{ "name": "NH Bild mit Text" }]
+}
+{% endschema %}

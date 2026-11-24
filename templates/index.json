@@ -312,7 +312,7 @@
               "type": "text",
               "name": "t:names.text",
               "settings": {
-                "text": "<h2>Nach Kategorie stöbern</h2>",
+                "text": "<h2>Unsere Möbel</h2>",
                 "type_preset": "rte",
                 "font": "var(--font-heading--family)",
                 "font_size": "",
@@ -411,11 +411,70 @@
           "accessoires"
         ]
       }
+    },
+    "nh_polsterei": {
+      "type": "nh-feature",
+      "settings": {
+        "image": "shopify://shop_images/nordichouse-werkstatt.png",
+        "layout": "image-left",
+        "eyebrow": "Eigene Werkstatt",
+        "heading": "Polsterei und Möbelaufarbeitung",
+        "text": "<p>Jedes Sitzmöbel bei Nordic House wird in unserer eigenen Werkstatt neu gepolstert, bevor es in den Verkauf geht. Holzoberflächen bereiten wir sorgfältig auf, ohne den Charakter des Originals zu verlieren.</p><p>Gern polstern wir auch Ihre eigenen Möbel neu. Stoff, Leder und Ausführung stimmen wir individuell mit Ihnen ab, das Angebot erstellen wir nach Ansicht des Stücks.</p>",
+        "button_label": "Jetzt anfragen",
+        "button_link": "shopify://pages/polsterei"
+      }
+    },
+    "nh_vorteile": {
+      "type": "nh-usps",
+      "blocks": {
+        "u1": {
+          "type": "usp",
+          "settings": {
+            "title": "Originale Einzelstücke",
+            "text": "Jedes Möbelstück gibt es nur einmal. Wir prüfen Herkunft, Konstruktion und Zustand, bevor es in den Shop kommt."
+          }
+        },
+        "u2": {
+          "type": "usp",
+          "settings": {
+            "title": "Immer neu gepolstert",
+            "text": "Polster und Bezüge werden in unserer Werkstatt erneuert. Sie kaufen Vintage-Design, das sofort genutzt werden kann."
+          }
+        },
+        "u3": {
+          "type": "usp",
+          "settings": {
+            "title": "Kostenlose Lieferung",
+            "text": "Wir liefern deutschlandweit kostenlos und stimmen den Termin persönlich mit Ihnen ab. Abholung im Showroom ist ebenfalls möglich."
+          }
+        }
+      },
+      "block_order": [
+        "u1",
+        "u2",
+        "u3"
+      ],
+      "settings": {}
+    },
+    "nh_showroom": {
+      "type": "nh-feature",
+      "settings": {
+        "image": "shopify://shop_images/nordichouse-hero.jpg",
+        "layout": "image-right",
+        "eyebrow": "Showroom Berlin",
+        "heading": "Besuchen Sie uns an der Karl-Marx-Allee",
+        "text": "<p>Im Shop zeigen wir nur einen Teil unseres Sortiments. Viele weitere Stücke sehen Sie direkt im Showroom.</p><p>Karl-Marx-Allee 71, 10243 Berlin<br>Dienstag bis Samstag, 10 bis 18 Uhr<br>Telefon und WhatsApp: 0173 9333330</p>",
+        "button_label": "Anfahrt und Kontakt",
+        "button_link": "shopify://pages/kontakt"
+      }
     }
   },
   "order": [
     "hero_jVaWmY",
     "nh_kategorien",
-    "product_list_fa6P9H"
+    "product_list_fa6P9H",
+    "nh_polsterei",
+    "nh_vorteile",
+    "nh_showroom"
   ]
 }
